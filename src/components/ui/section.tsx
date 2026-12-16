@@ -25,7 +25,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`py-24 sm:py-32 ${className}`}
+      className={`py-20 sm:py-28 ${className}`}
     >
       <Container>
         <TabLabel index={index}>{label}</TabLabel>

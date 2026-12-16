@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# purr website
 
-## Getting Started
+The website for [purr](https://github.com/meeshh/purr), a small, fast GPU terminal for macOS with an agent mode for
+Claude Code, Codex and friends.
 
-First, run the development server:
+Next.js 16 (App Router), React 19 and Tailwind CSS 4, deployed on Vercel from `main`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+bun install
+bun run dev        # http://localhost:3000
+bun run check      # prettier, eslint, tsc
+bun run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/page.tsx` puts the sections together, in `src/components/sections/`.
+- `src/components/ui/` holds the shared pieces: the install command, purr-style panes and tab bars, keys.
+- `src/lib/site.ts` holds the facts the site repeats (install commands, agents, links). Keep them in step with purr's
+  README and `docs/usage.md`: the site never claims anything purr doesn't do.
+- `src/lib/release.ts` reads purr's latest GitHub release (hourly), so a new release shows up without a redeploy.
+- `docs/DESIGN.md` is the design brief: palette, type, voice and what to avoid.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Screenshots
 
-## Learn More
+`public/screenshots/` holds real screenshots of purr with staged, neutral content. The other pictures on the site
+are drawn in code from purr's palette and layout. Never add a screenshot with real paths, names, tokens or
+repositories in it.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel builds every push: `main` goes to production, other branches get a preview. Changes go through pull requests;
+the site's board in Lisa runs them, and Ship waits for the production deployment.

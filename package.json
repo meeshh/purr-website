@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "types": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "check": "prettier --check . && eslint && next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -33,5 +36,8 @@
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"
-  ]
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  }
 }
