@@ -81,14 +81,23 @@ const ITEMS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Does it send anything anywhere?',
-    a: 'No. There is no account and no telemetry, and purr makes no network requests of its own.',
+    a: (
+      <>
+        No. There is no account and no telemetry. The only request purr makes is
+        a check for a new release at launch and once a day; set{' '}
+        <C>update_check = false</C> in <C>state.toml</C> to turn it off.
+      </>
+    ),
   },
   {
     q: 'How do I update or uninstall it?',
     a: (
       <>
-        With Homebrew, <C>brew upgrade --cask purr</C>. From source, run{' '}
-        <C>./install.sh</C> again after a <C>git pull</C>.{' '}
+        purr updates itself: when a release is out, click <C>Update to …</C>{' '}
+        under the sessions panel in agent mode, or pick it in the palette, then
+        restart (or it installs when you quit). After an update it offers the
+        release notes. <C>brew upgrade --cask purr</C> works too. From source,
+        run <C>./install.sh</C> again after a <C>git pull</C>.{' '}
         <C>./install.sh --uninstall</C> removes the app and the command and
         keeps your settings, hooks and addons.
       </>

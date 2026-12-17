@@ -107,8 +107,9 @@ export function Details() {
           wgpu on Metal, CoreText glyphs, and alacritty&rsquo;s terminal core.
         </Tile>
 
-        <Tile title="Nothing leaves your Mac">
-          No account, no telemetry. purr makes no network requests of its own.
+        <Tile title="No account, no telemetry">
+          The only request purr makes is a daily check for a new release, which
+          you can turn off. Updates are signed and checked before they install.
           Settings live in{' '}
           <code className="font-mono text-[13px] text-text">
             ~/Library/Application Support/purr
