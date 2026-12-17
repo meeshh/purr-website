@@ -82,7 +82,8 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
       <>
         Each window holds named workspaces with their own tabs and windows. The
         sidebar shows the git branch of each, and a yellow ● when a pane is
-        waiting.
+        waiting. Each workspace has a colour, carried by its sidebar rows, the
+        active tab and the frame of the pane you type into.
       </>
     ),
   },
