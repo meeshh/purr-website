@@ -3,7 +3,8 @@
 The website for [purr](https://github.com/meeshh/purr), a small, fast GPU terminal for macOS with an agent mode for
 Claude Code, Codex and friends.
 
-Next.js 16 (App Router), React 19 and Tailwind CSS 4, deployed on Vercel from `main`.
+Live at **https://purr-term.vercel.app**. Next.js 16 (App Router), React 19 and Tailwind CSS 4, deployed on Vercel
+from `main`.
 
 ```sh
 bun install
@@ -29,5 +30,6 @@ repositories in it.
 
 ## Deploying
 
-Vercel builds every push: `main` goes to production, other branches get a preview. Changes go through pull requests;
-the site's board in Lisa runs them, and Ship waits for the production deployment.
+Vercel (project `purr` in meeshh's projects) builds every push: `main` goes to production at
+https://purr-term.vercel.app, other branches get a preview. Changes go through pull requests; the site's board in
+Lisa runs them, and Ship waits for GitHub to report the `Production` deployment of `main` as successful.
