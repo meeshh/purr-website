@@ -32,10 +32,9 @@ repositories in it.
 
 Vercel (project `purr` in meeshh's projects) builds every push: `main` goes to production at
 https://purr-term.vercel.app, other branches get a preview. Changes go through pull requests; the site's board in
-Lisa runs them, and Ship waits for GitHub to report the `Production` deployment of `main` as successful.
+Lisa runs them, and Ship waits for Vercel to report the production deploy of `main` as successful. Vercel reports it
+to GitHub as the `Vercel` commit status on that commit (there is no GitHub Deployment record), which is what Ship reads.
 
-If Ship fails with "No Production deployment of `<sha>` appeared within 5 minutes", the Vercel Git integration never
-created a deployment for that commit. Nothing in this repo triggers or skips deployments (there is no `vercel.json` or
-ignored-build-step), so check the `purr` project in Vercel: that it is still connected to `meeshh/purr-website`, that
-Production Branch is `main`, and that no "Ignored Build Step" or paused deployments are set. Redeploying the commit
-from the Vercel dashboard unblocks Ship.
+If Ship fails with "No Production deployment of `<sha>` appeared within 5 minutes", that commit has no `Vercel` status:
+check the `purr` project in Vercel (still connected to `meeshh/purr-website`, Production Branch `main`, no Ignored
+Build Step or paused deployments). Redeploying the commit from the Vercel dashboard unblocks Ship.
