@@ -35,7 +35,7 @@ export function GetStarted({ release }: { release: Release }) {
         </>
       }
     >
-      <InstallCommand />
+      <InstallCommand className="max-w-2xl" />
       <p className="mt-3 font-mono text-xs text-overlay1">
         {release.version ? `v${release.version} · ` : ''}
         {REQUIREMENTS}

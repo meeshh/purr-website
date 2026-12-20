@@ -24,7 +24,7 @@ export function InstallCommand({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`w-full max-w-2xl overflow-hidden border border-surface1 bg-mantle text-left ${className}`}
+      className={`w-full overflow-hidden border border-surface1 bg-mantle text-left ${className}`}
     >
       <div className="flex items-center justify-between border-b border-surface0 pr-2">
         <div role="tablist" aria-label="Install method" className="flex">
