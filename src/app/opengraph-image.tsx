@@ -19,8 +19,8 @@ export default async function Image() {
         width: '100%',
         height: '100%',
         display: 'flex',
-        background: '#11111b',
-        color: '#cdd6f4',
+        background: '#0c0c0d',
+        color: '#e4e4e7',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -35,7 +35,7 @@ export default async function Image() {
           left: 470,
           top: 110,
           borderRadius: 18,
-          border: '2px solid rgba(255,255,255,0.08)',
+          border: '2px solid rgba(255,255,255,0.1)',
         }}
       />
       <div
@@ -71,7 +71,7 @@ export default async function Image() {
             display: 'flex',
             marginTop: 34,
             fontSize: 20,
-            color: '#a6adc8',
+            color: '#a8a8af',
           }}
         >
           macOS · GPU · kitty layouts · git view
@@ -83,7 +83,7 @@ export default async function Image() {
             fontSize: 20,
             padding: '6px 18px 6px 12px',
             background: '#a6e3a1',
-            color: '#11111b',
+            color: '#0c0c0d',
             alignSelf: 'flex-start',
             fontWeight: 600,
           }}

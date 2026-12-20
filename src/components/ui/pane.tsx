@@ -1,5 +1,5 @@
 /**
- * A pane drawn like purr draws one: rounded frame on Mocha's base, pale green when it has the
+ * A pane drawn like purr draws one: rounded frame on the base grey, pale green when it has the
  * keyboard, grey otherwise. Used for the code-drawn illustrations; text inside is monospace.
  */
 export function Pane({
@@ -74,7 +74,7 @@ export function Window({
     <figure
       role="img"
       aria-label={label}
-      className={`relative overflow-hidden rounded-xl border border-white/8 bg-mantle/95 p-2 shadow-2xl shadow-black/60 ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-white/10 bg-mantle/95 p-2 ${className}`}
     >
       <div className="absolute top-3 left-3 flex gap-1.5" aria-hidden="true">
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />

@@ -24,7 +24,7 @@ export function InstallCommand({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`w-full max-w-2xl overflow-hidden rounded-xl border border-surface0 bg-mantle text-left ${className}`}
+      className={`w-full max-w-2xl overflow-hidden border border-surface1 bg-mantle text-left ${className}`}
     >
       <div className="flex items-center justify-between border-b border-surface0 pr-2">
         <div role="tablist" aria-label="Install method" className="flex">
@@ -52,7 +52,7 @@ export function InstallCommand({ className = '' }: { className?: string }) {
           type="button"
           onClick={copy}
           aria-label={`Copy the ${current.label} install command`}
-          className="rounded-md px-2.5 py-1 font-mono text-xs text-subtext0 transition-colors hover:bg-surface0 hover:text-text"
+          className="px-2.5 py-1 font-mono text-xs text-subtext0 transition-colors hover:bg-surface0 hover:text-text"
         >
           <span aria-live="polite">{copied ? 'copied ✓' : 'copy'}</span>
         </button>
@@ -60,7 +60,7 @@ export function InstallCommand({ className = '' }: { className?: string }) {
       <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-7 sm:text-sm">
         {current.lines.map((line) => (
           <code key={line} className="block whitespace-pre">
-            <span className="text-teal select-none">$ </span>
+            <span className="text-green select-none">❯ </span>
             <span className="text-text">{line}</span>
           </code>
         ))}

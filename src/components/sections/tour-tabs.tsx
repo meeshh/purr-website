@@ -3,14 +3,16 @@
 import { useRef, useState } from 'react';
 import { Kbd } from '@/components/ui/kbd';
 
-export type TourItem = {
-  id: string;
-  label: string;
-  title: string;
-  body: React.ReactNode;
-  keys: { keys: string[]; what: string }[];
-  illustration: React.ReactNode;
-};
+export type TourItem = { id: string; label: string } & (
+  | {
+      title: string;
+      body: React.ReactNode;
+      keys: { keys: string[]; what: string }[];
+      illustration: React.ReactNode;
+      panel?: undefined;
+    }
+  | { panel: React.ReactElement }
+);
 
 /**
  * Tabbed feature showcase. The tab list is drawn like purr's powerline tab bar. Every panel is
@@ -67,49 +69,62 @@ export function TourTabs({ items }: { items: TourItem[] }) {
         ))}
       </div>
 
-      {items.map((item, i) => (
-        <div
-          key={item.id}
-          role="tabpanel"
-          id={`tour-panel-${item.id}`}
-          aria-labelledby={`tour-tab-${item.id}`}
-          hidden={i !== active}
-          tabIndex={0}
-          className="grid gap-8 pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-14"
-        >
-          <div className="min-w-0">{item.illustration}</div>
-          <div className="min-w-0">
-            <h3 className="text-2xl font-semibold tracking-tight text-balance text-text">
-              {item.title}
-            </h3>
-            <div className="mt-3 leading-relaxed text-pretty text-subtext0">
-              {item.body}
-            </div>
-            {item.keys.length > 0 ? (
-              <ul className="mt-6 divide-y divide-surface0 border-y border-surface0">
-                {item.keys.map((row) => (
-                  <li
-                    key={row.what}
-                    className="flex items-baseline justify-between gap-4 py-2.5 text-sm"
-                  >
-                    <span className="text-subtext0">{row.what}</span>
-                    <span className="flex shrink-0 flex-wrap items-baseline justify-end gap-x-1 gap-y-1">
-                      {row.keys.map((k, n) => (
-                        <span key={k} className="contents">
-                          {n > 0 ? (
-                            <span className="text-overlay1">/</span>
-                          ) : null}
-                          <Kbd>{k}</Kbd>
-                        </span>
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+      {items.map((item, i) =>
+        item.panel ? (
+          <div
+            key={item.id}
+            role="tabpanel"
+            id={`tour-panel-${item.id}`}
+            aria-labelledby={`tour-tab-${item.id}`}
+            hidden={i !== active}
+            tabIndex={0}
+          >
+            {item.panel}
           </div>
-        </div>
-      ))}
+        ) : (
+          <div
+            key={item.id}
+            role="tabpanel"
+            id={`tour-panel-${item.id}`}
+            aria-labelledby={`tour-tab-${item.id}`}
+            hidden={i !== active}
+            tabIndex={0}
+            className="grid gap-8 pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-14"
+          >
+            <div className="min-w-0">{item.illustration}</div>
+            <div className="min-w-0">
+              <h3 className="text-2xl font-semibold tracking-tight text-balance text-text">
+                {item.title}
+              </h3>
+              <div className="mt-3 leading-relaxed text-pretty text-subtext0">
+                {item.body}
+              </div>
+              {item.keys.length > 0 ? (
+                <ul className="mt-6 divide-y divide-surface0 border-y border-surface0">
+                  {item.keys.map((row) => (
+                    <li
+                      key={row.what}
+                      className="flex items-baseline justify-between gap-4 py-2.5 text-sm"
+                    >
+                      <span className="text-subtext0">{row.what}</span>
+                      <span className="flex shrink-0 flex-wrap items-baseline justify-end gap-x-1 gap-y-1">
+                        {row.keys.map((k, n) => (
+                          <span key={k} className="contents">
+                            {n > 0 ? (
+                              <span className="text-overlay1">/</span>
+                            ) : null}
+                            <Kbd>{k}</Kbd>
+                          </span>
+                        ))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </div>
+        ),
+      )}
     </div>
   );
 }

@@ -65,9 +65,9 @@ export function AgentModeWindow() {
         <Pane active className="hidden min-h-80 md:block">
           <div>
             <span className="text-teal">api</span>{' '}
-            <span className="text-mauve">❯</span> claude
+            <span className="text-green">❯</span> claude
           </div>
-          <div className="mt-1 text-mauve">
+          <div className="mt-1 text-text">
             &gt; Add rate limits to the billing endpoints
           </div>
           <div className="mt-3 text-subtext0">

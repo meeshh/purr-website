@@ -134,7 +134,7 @@ export function Cli() {
   return (
     <Section
       id="cli"
-      index={5}
+      index={4}
       label="cli"
       title="Let one agent drive the others."
       lede={
@@ -177,7 +177,7 @@ export function Cli() {
             <Code>--run</Code> also presses Return.
           </p>
         </div>
-        <pre className="overflow-x-auto rounded-xl border border-surface0 bg-mantle p-4 font-mono text-[13px] leading-7">
+        <pre className="overflow-x-auto border border-surface0 bg-mantle p-4 font-mono text-[13px] leading-7">
           <code className="block whitespace-pre-wrap">
             <span className="text-teal select-none">$ </span>purr snippet add
             test --run cargo test --locked

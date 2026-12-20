@@ -41,7 +41,7 @@ export function TourLayouts() {
           <Pane active className="col-span-2 min-h-0 overflow-hidden">
             <div className={TXT}>
               <Prompt>claude</Prompt>
-              <div className="text-mauve">
+              <div className="text-text">
                 &gt; Add rate limiting to /v1/search
               </div>
               <div className="mt-1 text-subtext0">

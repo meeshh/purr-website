@@ -108,7 +108,7 @@ export function GitView() {
   return (
     <Section
       id="git"
-      index={4}
+      index={3}
       label="git"
       title="Git without leaving the terminal."
       lede={
