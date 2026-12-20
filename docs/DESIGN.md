@@ -5,24 +5,39 @@ be something purr actually does, checked against `~/Projects/purr/README.md` and
 
 ## Look
 
-- **purr's own look, not a SaaS template.** Catppuccin Mocha (tokens in `src/app/globals.css`: `crust` page
-  background, `mantle`/`base` surfaces, `surface0/1` hairlines, `text`/`subtext0`/`overlay1` text levels). Teal is the
-  brand (the logo). Green means focus/active (purr's pane frame). Yellow = waiting, blue = working, green = done,
-  red = failed: use those colours only with those meanings.
+- **A terminal, not a SaaS page.** Neutral greys with Catppuccin Mocha's accents (tokens in `src/app/globals.css`).
+  The greys are deliberately not Mocha's violet-tinted ones: `crust` `#0c0c0d` page background, `mantle`/`base`
+  surfaces, `surface0/1` hairlines, `text`/`subtext0`/`overlay1` text levels. Accents: teal is the brand (the logo),
+  green is focus/active (purr's pane frame, the `[n]` panel labels, the `❯` prompt), yellow = waiting, blue =
+  working, green = done, red = failed, peach and sky for syntax and diffs. Use them only with those meanings.
+  **No mauve and no pink**: they are what makes a page read as purple. User prompt text in illustrations is plain
+  `text`, the prompt glyph is green.
 - **Type:** Instrument Sans (`font-sans`) for prose and headings, Fira Code (`font-mono`) for anything that is a
   key, command, path, label or UI text. Headings `font-semibold tracking-tight text-balance`.
-- **Signature motif:** the slanted powerline tab (`slant`, `slant-both` utilities, `TabLabel`, `TabBar`). Use it as
-  section labels and in illustrations. Don't overuse it elsewhere.
+- **Layout like terminal panes:** everything is left-aligned. Each section opens with the `PanelHeader` pattern in
+  `src/components/ui/section.tsx`: a `surface1` hairline, then mono `[n] label` in green (like purr's sidebar
+  panels), then the heading and an optional one-sentence lede. Hairlines and 1px gap grids (`bg-surface0` behind
+  `bg-crust` cells) instead of cards. Corners are square, or `rounded-lg` at most on drawn windows. No centred
+  heading-and-blurb blocks.
+- **Hero:** left-aligned, the install command as a prompt line (`❯ brew install …`), and the screenshot full-bleed
+  between two hairlines: no glow, grid, card or heavy shadow behind it.
+- **Sections, in order:** Hero · `[1]` Agent mode (why purr, states, alerts, workspaces) · `[2]` Terminal (tabs:
+  layouts, palette, search, prompt marks, drag and drop, small things) · `[3]` Git view · `[4]` CLI · `[5]` Manual
+  (keys, FAQ, roots in one dense section; the FAQ answers are `<details>` so it stays short on mobile) · `[6]` Get
+  started. Don't add sections; fold new content into the one that covers it.
+- **Signature motif:** the slanted powerline tab (`slant-both` utility, `TabBar`, the Terminal section's
+  tab list). Use it in illustrations and tabs. Don't overuse it elsewhere.
 - **Illustrations are drawn in code** with `Window`, `Pane`, `TabBar` from `src/components/ui/pane.tsx`, using
   plausible, neutral demo content (projects like `api`, `website`, `purr`; branches like `feat/rate-limits`). Never a
   real person's name, email, path under a real home folder, token or company. They must look like purr's real UI:
-  see `public/screenshots/agent-mode.png` (the one real screenshot) and match it.
-- Plenty of space, few borders, hairlines (`border-surface0`) over boxes. Rounded `lg`/`xl`, no pill-everything.
+  see `public/screenshots/agent-mode.png` (the one real screenshot; it keeps Mocha's own violet base because that is
+  the real app) and match it.
+- Plenty of space, few borders, hairlines (`border-surface0`) over boxes.
 - Motion: none needed. At most a blinking cursor (`animate-blink`) and colour transitions on hover.
 
 ## Don't (AI slop)
 
-- No gradient blobs, glows behind everything, glassmorphism cards, sparkles, emoji as icons, icon-in-a-circle
+- No gradient blobs, glows or grid backdrops behind anything, glassmorphism cards, sparkles, emoji as icons, icon-in-a-circle
   feature cards, "Lightning fast ⚡", "Unleash", "Supercharge", "Seamless", "Revolutionize", "Next-level", "Elevate",
   "Effortless", "Game-changer", "Built for the future".
 - No invented numbers (stars, users, benchmarks, "10x"), testimonials, customer logos or "Trusted by".

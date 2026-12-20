@@ -4,19 +4,18 @@ import { REPO_URL, USAGE_URL } from '@/lib/site';
 
 const LINKS = [
   { href: '#agents', label: 'Agent mode' },
-  { href: '#tour', label: 'Tour' },
+  { href: '#tour', label: 'Terminal' },
   { href: '#git', label: 'Git' },
   { href: '#cli', label: 'CLI' },
-  { href: '#shortcuts', label: 'Shortcuts' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#manual', label: 'Manual' },
 ] as const;
 
 const linkClass =
-  'rounded-md px-2.5 py-1.5 text-sm text-subtext0 transition-colors hover:text-text';
+  'px-2.5 py-1.5 text-sm text-subtext0 transition-colors hover:text-text';
 
 export function Nav({ version }: { version: string }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-surface0 bg-crust/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-surface0 bg-crust">
       <Container className="flex h-14 items-center justify-between gap-4">
         <a href="#top" aria-label="purr, back to the top" className="shrink-0">
           <Wordmark />

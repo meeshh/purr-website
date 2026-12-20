@@ -38,7 +38,7 @@ export function TourPalette() {
         </Pane>
         <div className="absolute inset-x-[5%] top-[7%] overflow-hidden rounded-lg border border-surface1 bg-mantle py-1 shadow-xl shadow-black/60">
           <div className="flex items-center gap-2 border-b border-surface0 px-3 pb-1">
-            <span className="text-mauve">❯</span>
+            <span className="text-green">❯</span>
             <span className="animate-blink text-green">▮</span>
           </div>
           <div className="pt-1">

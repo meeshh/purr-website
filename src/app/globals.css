@@ -1,31 +1,29 @@
 @import 'tailwindcss';
 
 /*
- * purr's own palette: Catppuccin Mocha, the colours the app draws with.
+ * purr's accents are Catppuccin Mocha's; the greys are neutral, so the page does not tint violet.
  * Teal is the logo, green is the focus frame, yellow is "waiting", blue is "working".
  */
 @theme {
-  --color-crust: #11111b;
-  --color-mantle: #181825;
-  --color-base: #1e1e2e;
-  --color-surface0: #313244;
-  --color-surface1: #45475a;
-  --color-surface2: #585b70;
-  --color-overlay0: #6c7086;
-  --color-overlay1: #7f849c;
-  --color-subtext0: #a6adc8;
-  --color-subtext1: #bac2de;
-  --color-text: #cdd6f4;
+  --color-crust: #0c0c0d;
+  --color-mantle: #121214;
+  --color-base: #161618;
+  --color-surface0: #262629;
+  --color-surface1: #38383c;
+  --color-surface2: #4a4a4f;
+  --color-overlay0: #6b6b72;
+  --color-overlay1: #85858c;
+  --color-subtext0: #a8a8af;
+  --color-subtext1: #c4c4ca;
+  --color-text: #e4e4e7;
 
   --color-teal: #94e2d5;
   --color-green: #a6e3a1;
   --color-yellow: #f9e2af;
   --color-blue: #89b4fa;
   --color-sky: #89dceb;
-  --color-mauve: #cba6f7;
   --color-peach: #fab387;
   --color-red: #f38ba8;
-  --color-pink: #f5c2e7;
 
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-fira), ui-monospace, 'SF Mono', Menlo, monospace;
@@ -60,22 +58,9 @@
 }
 
 /* The slanted powerline edge from purr's tab bar. */
-@utility slant {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6em) 100%, 0 100%);
-  padding-right: 1.1em;
-}
-
 @utility slant-both {
   clip-path: polygon(0.6em 0, 100% 0, calc(100% - 0.6em) 100%, 0 100%);
   padding-inline: 1.1em;
-}
-
-/* A faint terminal grid, used sparingly. */
-@utility bg-cells {
-  background-image:
-    linear-gradient(to right, rgb(205 214 244 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(205 214 244 / 0.035) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

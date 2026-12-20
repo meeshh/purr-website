@@ -41,7 +41,7 @@ export function Prompt({
   return (
     <div className="whitespace-pre">
       <span className="text-teal">{dir}</span>{' '}
-      <span className="text-mauve">❯</span> {children}
+      <span className="text-green">❯</span> {children}
     </div>
   );
 }

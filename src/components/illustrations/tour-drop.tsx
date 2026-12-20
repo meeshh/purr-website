@@ -9,7 +9,7 @@ export function TourDrop() {
         <div className={TXT}>
           <Prompt>claude</Prompt>
           <div className="mt-2 rounded-md border border-surface1 px-2 py-1 break-all whitespace-normal">
-            <span className="text-mauve">&gt;</span> What is wrong with this
+            <span className="text-green">&gt;</span> What is wrong with this
             layout?{' '}
             <span className="text-text">
               ~/Desktop/Screenshot\ 2026-12-16\ at\ 09.41.png

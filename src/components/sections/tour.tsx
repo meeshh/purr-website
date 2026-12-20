@@ -4,6 +4,7 @@ import { TourMarks } from '@/components/illustrations/tour-marks';
 import { TourPalette } from '@/components/illustrations/tour-palette';
 import { TourSearch } from '@/components/illustrations/tour-search';
 import { Section } from '@/components/ui/section';
+import { TourDetails } from './tour-details';
 import { TourTabs, type TourItem } from './tour-tabs';
 
 const ITEMS: TourItem[] = [
@@ -106,19 +107,20 @@ const ITEMS: TourItem[] = [
     keys: [],
     illustration: <TourDrop />,
   },
+  { id: 'details', label: 'Small things', panel: <TourDetails /> },
 ];
 
 export function Tour() {
   return (
     <Section
       id="tour"
-      index={3}
-      label="tour"
+      index={2}
+      label="terminal"
       title="The parts you’ll reach for."
       lede={
         <>
-          Layouts, the palette, search, prompt marks and drag and drop, each
-          with the keys that drive it.
+          Layouts, the palette, search, prompt marks, drag and drop and the
+          small things. Most come with the keys that drive them.
         </>
       }
     >
