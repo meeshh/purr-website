@@ -34,9 +34,9 @@ export function Hero({ release }: { release: Release }) {
           The terminal that keeps an eye on your agents.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-subtext0 sm:text-xl">
-          A fast, native GPU terminal for macOS with kitty’s tabs, windows and
-          layouts, a lazygit-style git view, and an agent mode for Claude Code,
-          Codex and friends. No config file.
+          A fast, native GPU terminal for macOS and Linux with kitty’s tabs,
+          windows and layouts, a lazygit-style git view, and an agent mode for
+          Claude Code, Codex and friends. No config file.
         </p>
         <InstallCommand className="mt-10 max-w-xl rounded-lg shadow-2xl shadow-black/40" />
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">

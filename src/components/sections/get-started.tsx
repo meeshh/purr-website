@@ -14,7 +14,8 @@ export function GetStarted({ release }: { release: Release }) {
     </>,
     <>
       Run <code className={code}>purr hooks install claude</code> (or{' '}
-      <code className={code}>codex</code>) for exact states instead of guesses.
+      <code className={code}>codex</code>, <code className={code}>gemini</code>)
+      for exact states instead of guesses.
     </>,
     <>
       <Kbd>cmd+k</Kbd> opens the palette. Type <Kbd>?</Kbd> in it to list every

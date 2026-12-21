@@ -48,9 +48,44 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
     title: 'Exact states with hooks',
     body: (
       <>
-        <Code>purr hooks install claude</Code> or <Code>codex</Code> gives exact
-        states and session ids for {HOOKED_AGENTS.join(' and ')}. Without hooks,
-        working turns into done after 3 s of quiet output.
+        <Code>purr hooks install claude</Code>, <Code>codex</Code> or{' '}
+        <Code>gemini</Code> gives exact states and session ids for{' '}
+        {HOOKED_AGENTS.join(', ')}. Without hooks, working turns into done after
+        3 s of quiet output.
+      </>
+    ),
+  },
+  {
+    title: 'Allow or deny from the banner',
+    body: (
+      <>
+        With the Claude hooks, a permission request in a pane you aren&rsquo;t
+        looking at shows a banner with{' '}
+        <strong className="font-medium text-text">Allow</strong> and{' '}
+        <strong className="font-medium text-text">Deny</strong>, and the tool
+        and its command below. Answer without opening purr, or leave it and
+        Claude asks as usual.
+      </>
+    ),
+  },
+  {
+    title: 'A worktree per agent',
+    body: (
+      <>
+        <Code>purr ws agent feat/rate-limits</Code> makes a git worktree and
+        branch off the remote&rsquo;s default branch, never inside the repo,
+        opens a workspace in it and types <Code>claude</Code>. The sidebar marks
+        it merged once it lands, and &ldquo;Remove worktree&rdquo; cleans up.
+      </>
+    ),
+  },
+  {
+    title: 'Review what it changed',
+    body: (
+      <>
+        purr notes the commit an agent started from. <Kbd>r</Kbd> on a session
+        opens the git view with only what changed since: its commits, and the
+        whole diff with what isn&rsquo;t committed yet.
       </>
     ),
   },
@@ -61,7 +96,8 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
         On quit, purr saves your workspaces. On the next launch it reopens the
         windows in the saved folders and types{' '}
         <Code>claude --resume &lt;id&gt;</Code> (or the Codex or Gemini
-        equivalent) without running it.
+        equivalent) without running it. Each pane&rsquo;s last 5,000 lines of
+        scrollback come back too, dimmed above a divider.
       </>
     ),
   },
@@ -69,8 +105,8 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
     title: 'One palette for every pane',
     body: (
       <>
-        <Kbd>cmd+k</Kbd> searches every pane across windows, waiting ones first,
-        fuzzy on workspace, branch, agent, title and folder. Start with{' '}
+        <Kbd>cmd+k</Kbd> searches every pane across windows, the longest-waiting
+        first, fuzzy on workspace, branch, agent, title and folder. Start with{' '}
         <Code>&gt;</Code> for commands only, or <Code>?</Code> for every
         shortcut.
       </>
@@ -82,8 +118,9 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
       <>
         Each window holds named workspaces with their own tabs and windows. The
         sidebar shows the git branch of each, and a yellow ● when a pane is
-        waiting. Each workspace has a colour, carried by its sidebar rows, the
-        active tab and the frame of the pane you type into.
+        waiting. Sessions show how long they have been in their state (
+        <Code>waiting 12m</Code>). Each workspace has a colour, carried by its
+        sidebar rows, the active tab and the frame of the pane you type into.
       </>
     ),
   },

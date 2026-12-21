@@ -1,6 +1,12 @@
 import { Kbd } from '@/components/ui/kbd';
 import { Section } from '@/components/ui/section';
-import { AGENTS, LINUX_ISSUE_URL, REPO_URL, USAGE_URL } from '@/lib/site';
+import {
+  AGENTS,
+  HOOKED_AGENTS,
+  LINUX_URL,
+  REPO_URL,
+  USAGE_URL,
+} from '@/lib/site';
 
 function C({ children }: { children: React.ReactNode }) {
   return <code className="font-mono text-[0.9em] text-text">{children}</code>;
@@ -35,8 +41,11 @@ const ITEMS: { q: string; a: React.ReactNode }[] = [
     q: 'What about Linux?',
     a: (
       <>
-        Not yet. Linux support is in progress, tracked in{' '}
-        <A href={LINUX_ISSUE_URL}>this issue</A>.
+        Yes, on Wayland or X11 with a Vulkan or OpenGL driver, on x86_64 and
+        aarch64. Each release has a tarball for both, or build it with{' '}
+        <C>./install.sh</C>; see <A href={LINUX_URL}>the README</A>. Homebrew is
+        macOS only, and on Linux purr links to a new release instead of updating
+        itself.
       </>
     ),
   },
@@ -64,10 +73,10 @@ const ITEMS: { q: string; a: React.ReactNode }[] = [
     q: 'Which agents does it work with?',
     a: (
       <>
-        {AGENTS.join(', ')}. Hooks for Claude Code and Codex give exact states (
-        <C>purr hooks install claude</C>). The others are spotted by their
-        process, and a bell or an OSC 9/777 notification means waiting. Hooks
-        for Gemini aren&rsquo;t supported yet.
+        {AGENTS.join(', ')}. Hooks for {HOOKED_AGENTS.join(', ')} give exact
+        states (<C>purr hooks install claude</C>, <C>codex</C> or <C>gemini</C>
+        ). The others are spotted by their process, and a bell or an OSC 9/777
+        notification means waiting.
       </>
     ),
   },

@@ -10,13 +10,13 @@ export const USAGE_URL = `${REPO_URL}/blob/main/docs/usage.md`;
 export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
-export const LINUX_ISSUE_URL = `${REPO_URL}/issues/37`;
+export const LINUX_URL = `${REPO_URL}#linux`;
 export const AUTHOR = 'Meeshh';
 export const AUTHOR_URL = 'https://github.com/meeshh';
 
 export const SITE_NAME = 'purr';
 export const TAGLINE =
-  'A small, fast GPU terminal for macOS, with kitty’s tabs, windows and layouts and an agent mode for Claude Code, Codex and friends.';
+  'A small, fast GPU terminal for macOS and Linux, with kitty’s tabs, windows and layouts and an agent mode for Claude Code, Codex and friends.';
 
 /** Install methods, in the order the hero shows them. `lines` are what the copy button copies. */
 export const INSTALL = [
@@ -55,6 +55,7 @@ export const AGENTS = [
 ] as const;
 
 /** Agents with purr hooks for exact states and session ids. */
-export const HOOKED_AGENTS = ['Claude Code', 'Codex'] as const;
+export const HOOKED_AGENTS = ['Claude Code', 'Codex', 'Gemini CLI'] as const;
 
-export const REQUIREMENTS = 'macOS 11 or later · Apple silicon and Intel';
+export const REQUIREMENTS =
+  'macOS 11 or later, Apple silicon and Intel · Linux, x86_64 and aarch64';
