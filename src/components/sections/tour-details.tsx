@@ -43,6 +43,13 @@ export function TourDetails() {
           bracketed paste, and when a program didn&rsquo;t ask for it, a paste
           with line breaks asks first. Links only open web and mail addresses.
         </Item>
+        <Item title="Secure keyboard entry">
+          While a pane asks for a password (<code className={code}>sudo</code>,{' '}
+          <code className={code}>ssh</code>, <code className={code}>gpg</code>
+          ), purr turns on macOS secure input, so other apps can&rsquo;t read
+          your keystrokes, and shows a lock at the bottom right. A menu switch
+          keeps it on.
+        </Item>
         <Item title="Fast">
           wgpu on Metal, CoreText glyphs, and alacritty&rsquo;s terminal core.
         </Item>
@@ -76,6 +83,18 @@ export function TourDetails() {
           shell keeps running.{' '}
           <strong className="font-medium text-text">Copy Scrollback</strong>{' '}
           copies everything the pane holds.
+        </Item>
+        <Item title="Broadcast input">
+          &ldquo;Broadcast input to tab&rdquo; sends what you type or paste to
+          every shell in the tab, each in its own mode. The receiving windows
+          get peach borders, and <Kbd>esc</Kbd> twice turns it off.
+        </Item>
+        <Item title="Inline images">
+          The kitty graphics protocol, so{' '}
+          <code className={code}>kitten icat</code>,{' '}
+          <code className={code}>chafa</code> and{' '}
+          <code className={code}>timg</code> show pictures in the pane. Block
+          characters fill the whole cell, so printed QR codes scan.
         </Item>
         <Item title="At home on macOS">
           A full menu bar (purr, Shell, Edit, View, Window, Help), with a

@@ -10,14 +10,18 @@ const STATE_COLOUR: Record<AgentState, string> = {
 
 export function StateWord({
   state,
+  age,
   unseen = false,
 }: {
   state: AgentState;
+  /** How long the pane has been in this state, as the sessions panel shows it (`12m`). */
+  age?: string;
   unseen?: boolean;
 }) {
   return (
     <span className={STATE_COLOUR[state]}>
       {state}
+      {age ? ` ${age}` : ''}
       {unseen ? ' ●' : ''}
     </span>
   );

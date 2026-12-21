@@ -65,6 +65,7 @@ const GROUPS: Group[] = [
     rows: [
       { keys: ['?'], what: 'Every key' },
       { keys: ['ctrl+r'], what: 'Refresh now' },
+      { keys: ['F'], what: 'Show everything, while reviewing a session' },
       { keys: ['L'], what: 'Open lazygit' },
     ],
     note: 'Lazygit opens in a tab of its own, in purr’s colours. purr never touches your lazygit config.',
@@ -128,7 +129,9 @@ export function GitView() {
       </div>
       <p className="mt-12 max-w-2xl text-sm leading-relaxed text-pretty text-subtext0">
         Press <Kbd>cmd+g</Kbd> again, or <Kbd>q</Kbd>, to go back to the pane
-        you came from.
+        you came from. Opened from an agent session&rsquo;s &ldquo;Review
+        changes&rdquo;, the view shows only what changed since the agent
+        started: the commits after that one, and one diff of everything since.
       </p>
     </Section>
   );

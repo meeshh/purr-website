@@ -16,13 +16,14 @@ const WORKSPACES = [
 const SESSIONS: {
   name: string;
   state: AgentState;
+  age?: string;
   unseen?: boolean;
   active?: boolean;
 }[] = [
-  { name: 'api:1 Claude Code', state: 'waiting', active: true },
-  { name: 'api:2 Codex', state: 'working' },
+  { name: 'api:1 Claude Code', state: 'waiting', age: '2m', active: true },
+  { name: 'api:2 Codex', state: 'working', age: '6m' },
   { name: 'website:1 fish', state: 'shell' },
-  { name: 'docs:1 Claude Code', state: 'done', unseen: true },
+  { name: 'docs:1 Claude Code', state: 'done', age: '14m', unseen: true },
 ];
 
 /** Agent mode drawn in code, with demo data that isn't the real screenshot's. */
@@ -57,7 +58,7 @@ export function AgentModeWindow() {
                 className={`flex justify-between gap-2 ${s.active ? 'font-semibold text-green' : ''}`}
               >
                 <span>{s.name}</span>
-                <StateWord state={s.state} unseen={s.unseen} />
+                <StateWord state={s.state} age={s.age} unseen={s.unseen} />
               </div>
             ))}
           </Pane>

@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   keywords: [
     'terminal',
     'macOS',
+    'Linux',
     'GPU terminal',
     'Claude Code',
     'Codex',
