@@ -4,6 +4,7 @@ import {
   StateWord,
   type AgentState,
 } from '@/components/illustrations/agents-state';
+import { Entries } from '@/components/ui/entries';
 import { Kbd } from '@/components/ui/kbd';
 import { Section } from '@/components/ui/section';
 import { AGENTS, HOOKED_AGENTS } from '@/lib/site';
@@ -22,7 +23,7 @@ const STATES: { state: AgentState; unseen?: boolean; text: string }[] = [
   },
 ];
 
-const BLURBS: { title: string; body: React.ReactNode }[] = [
+const ENTRIES: { title: string; body: React.ReactNode }[] = [
   {
     title: 'Alerts',
     body: (
@@ -90,6 +91,18 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
     ),
   },
   {
+    title: 'Move, detach, hide',
+    body: (
+      <>
+        <Kbd>cmd+shift+m</Kbd> moves a session to another workspace, or a new
+        one, and its process keeps running. <Kbd>cmd+shift+x</Kbd> detaches it
+        to a Stray workspace. <Kbd>cmd+shift+j</Kbd> hides a pane without ending
+        it: it keeps running, still alerts, and waits as a dimmed{' '}
+        <Code>hidden</Code> row until <Kbd>cmd+shift+u</Kbd> brings it back.
+      </>
+    ),
+  },
+  {
     title: 'Sessions come back',
     body: (
       <>
@@ -126,47 +139,13 @@ const BLURBS: { title: string; body: React.ReactNode }[] = [
   },
 ];
 
-const PAIRS = [
-  {
-    problem:
-      'Several agents running, and you keep tabbing around to find the one that’s waiting for you.',
-    answer: (
-      <>
-        purr lists every session’s state in a sidebar, rings and shows a banner
-        when one needs you, and <Kbd>cmd+k</Kbd> jumps straight to it.
-      </>
-    ),
-  },
-  {
-    problem:
-      'A terminal setup that lives in a config file you copy between machines.',
-    answer: (
-      <>
-        purr works out of the box: layouts, shortcuts, Catppuccin Mocha, a
-        translucent blurred window and FiraCode Nerd Font. There is no config
-        file.
-      </>
-    ),
-  },
-  {
-    problem: 'Git in another window, or another app.',
-    answer: (
-      <>
-        <Kbd>cmd+g</Kbd> opens a lazygit-style git view in the same window,
-        drawn like the rest of purr. Stage lines, commit and rebase from the
-        keyboard.
-      </>
-    ),
-  },
-];
-
 export function AgentMode() {
   return (
     <Section
       id="agents"
       index={1}
       label="agent mode"
-      title="Know which agent needs you."
+      title="See which agent is waiting for you."
       lede={
         <>
           One window for the agents, the shell and git. Agent mode adds a
@@ -177,18 +156,6 @@ export function AgentMode() {
       }
     >
       <AgentModeWindow />
-
-      <ol className="mt-12 grid divide-y divide-surface0 border-y border-surface0 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {PAIRS.map((p, i) => (
-          <li key={i} className="py-6 md:px-6 md:first:pl-0 md:last:pr-0">
-            <p className="font-medium text-text">{p.problem}</p>
-            <p className="mt-3 text-sm leading-relaxed text-subtext0">
-              <span className="font-mono text-teal">❯ </span>
-              {p.answer}
-            </p>
-          </li>
-        ))}
-      </ol>
 
       <h3 className="mt-12 font-mono text-sm text-subtext0">States</h3>
       <dl className="mt-4 grid divide-y divide-surface0 border-y border-surface0 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
@@ -204,18 +171,7 @@ export function AgentMode() {
         ))}
       </dl>
 
-      <div className="mt-12 grid gap-px bg-surface0 md:grid-cols-2 lg:grid-cols-3">
-        {BLURBS.map((b) => (
-          <div key={b.title} className="bg-crust p-6">
-            <h3 className="font-semibold tracking-tight text-text">
-              {b.title}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-subtext0">
-              {b.body}
-            </p>
-          </div>
-        ))}
-      </div>
+      <Entries items={ENTRIES} className="mt-12" />
 
       <p className="mt-10 max-w-3xl font-mono text-sm leading-relaxed text-subtext0">
         <span className="text-overlay1">recognised by process: </span>

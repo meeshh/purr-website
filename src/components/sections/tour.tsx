@@ -2,6 +2,7 @@ import { TourDrop } from '@/components/illustrations/tour-drop';
 import { TourLayouts } from '@/components/illustrations/tour-layouts';
 import { TourMarks } from '@/components/illustrations/tour-marks';
 import { TourPalette } from '@/components/illustrations/tour-palette';
+import { TourQuick } from '@/components/illustrations/tour-quick';
 import { TourSearch } from '@/components/illustrations/tour-search';
 import { Section } from '@/components/ui/section';
 import { TourDetails } from './tour-details';
@@ -76,8 +77,9 @@ const ITEMS: TourItem[] = [
       <p>
         With shell integration purr knows where each prompt and its output are.
         A red mark in the left margin shows a command that failed. fish 4 prints
-        the marks out of the box; for zsh and bash the installer’s
-        shell-integration addon adds them.
+        the marks itself, and purr loads its integration into every zsh and bash
+        pane it starts, without touching your startup files. Over ssh or in
+        tmux, the installer’s shell-integration addon adds them.
       </p>
     ),
     keys: [
@@ -89,6 +91,27 @@ const ITEMS: TourItem[] = [
       { keys: ['cmd+c'], what: 'Copy the selection' },
     ],
     illustration: <TourMarks />,
+  },
+  {
+    id: 'quick',
+    label: 'Quick Terminal',
+    title: 'A terminal from any app.',
+    body: (
+      <p>
+        On macOS, <code className="font-mono text-text">ctrl+`</code> slides a
+        purr window down from under the menu bar, on the screen with the mouse:
+        full width, 40% of the height, above other windows. The same key, or
+        clicking another app, puts it away, and its shell keeps running. Change
+        the key with{' '}
+        <code className="font-mono text-text">quick_terminal_key</code> in{' '}
+        <code className="font-mono text-text">state.toml</code>.
+      </p>
+    ),
+    keys: [
+      { keys: ['ctrl+`'], what: 'Show or hide it, from any app' },
+      { keys: ['cmd+enter'], what: 'Split it, like any tab' },
+    ],
+    illustration: <TourQuick />,
   },
   {
     id: 'drop',
@@ -116,11 +139,11 @@ export function Tour() {
       id="tour"
       index={2}
       label="terminal"
-      title="The parts you’ll reach for."
+      title="The terminal part."
       lede={
         <>
-          Layouts, the palette, search, prompt marks, drag and drop and the
-          small things. Most come with the keys that drive them.
+          Layouts, the palette, search, prompt marks, the Quick Terminal, drag
+          and drop and the small things, each with the keys that drive it.
         </>
       }
     >

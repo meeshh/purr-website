@@ -16,13 +16,16 @@ be something purr actually does, checked against `~/Projects/purr/README.md` and
   key, command, path, label or UI text. Headings `font-semibold tracking-tight text-balance`.
 - **Layout like terminal panes:** everything is left-aligned. Each section opens with the `PanelHeader` pattern in
   `src/components/ui/section.tsx`: a `surface1` hairline, then mono `[n] label` in green (like purr's sidebar
-  panels), then the heading and an optional one-sentence lede. Hairlines and 1px gap grids (`bg-surface0` behind
-  `bg-crust` cells) instead of cards. Corners are square, or `rounded-lg` at most on drawn windows. No centred
+  panels), then the heading and an optional one-sentence lede. Lists of features use `Entries`
+  (`src/components/ui/entries.tsx`): a mono name beside its text, hairlines between, like a man page. Not a grid of
+  identical cards. Corners are square, or `rounded-lg` at most on drawn windows. No centred
   heading-and-blurb blocks.
-- **Hero:** left-aligned, the install command as a prompt line (`❯ brew install …`), and the screenshot full-bleed
-  between two hairlines: no glow, grid, card or heavy shadow behind it.
-- **Sections, in order:** Hero · `[1]` Agent mode (why purr, states, alerts, workspaces) · `[2]` Terminal (tabs:
-  layouts, palette, search, prompt marks, drag and drop, small things) · `[3]` Git view · `[4]` CLI · `[5]` Manual
+- **Hero:** left-aligned: a mono version line, the headline in solid `text` (never gradient or `bg-clip-text`
+  text: a clipped background stops at the line box and cuts descenders), then the lede on the left and the install
+  box on the right from `lg`. The screenshot sits between two hairlines in a plain bordered frame: no glow, grid,
+  badge or heavy shadow.
+- **Sections, in order:** Hero · `[1]` Agent mode (states, alerts, workspaces, moving and hiding sessions) · `[2]`
+  Terminal (tabs: layouts, palette, search, prompt marks, Quick Terminal, drag and drop, small things) · `[3]` Git view · `[4]` CLI · `[5]` Manual
   (keys, FAQ, roots in one dense section; the FAQ answers are `<details>` so it stays short on mobile) · `[6]` Get
   started. Don't add sections; fold new content into the one that covers it.
 - **Signature motif:** the slanted powerline tab (`slant-both` utility, `TabBar`, the Terminal section's
@@ -37,6 +40,8 @@ be something purr actually does, checked against `~/Projects/purr/README.md` and
 
 ## Don't (AI slop)
 
+- No centred hero, gradient or clipped text, pill badges, "problem → solution" triads, grids of identical feature
+  cards, or "Made with ♥" lines. These are what make a page look generated.
 - No gradient blobs, glows or grid backdrops behind anything, glassmorphism cards, sparkles, emoji as icons, icon-in-a-circle
   feature cards, "Lightning fast ⚡", "Unleash", "Supercharge", "Seamless", "Revolutionize", "Next-level", "Elevate",
   "Effortless", "Game-changer", "Built for the future".

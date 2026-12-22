@@ -45,7 +45,7 @@ const ITEMS: { q: string; a: React.ReactNode }[] = [
         aarch64. Each release has a tarball for both, or build it with{' '}
         <C>./install.sh</C>; see <A href={LINUX_URL}>the README</A>. Homebrew is
         macOS only, and on Linux purr links to a new release instead of updating
-        itself.
+        itself. The Quick Terminal and ligatures are macOS only for now.
       </>
     ),
   },
@@ -124,6 +124,7 @@ const GROUPS = [
       ['Next layout', 'ctrl+shift+l'],
       ['Zoom the window', 'cmd+shift+enter'],
       ['Go to window n', 'cmd+1..9'],
+      ['Quick Terminal, from any app', 'ctrl+`'],
     ],
   },
   {
@@ -134,6 +135,9 @@ const GROUPS = [
       ['Focus workspaces panel', 'cmd+shift+1'],
       ['Focus sessions panel', 'cmd+shift+2'],
       ['Go to workspace n', 'ctrl+cmd+1..9'],
+      ['Move session to a workspace', 'cmd+shift+m'],
+      ['Hide session', 'cmd+shift+j'],
+      ['Show a hidden session', 'cmd+shift+u'],
     ],
   },
   {
