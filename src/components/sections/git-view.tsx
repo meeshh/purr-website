@@ -111,7 +111,7 @@ export function GitView() {
       id="git"
       index={3}
       label="git"
-      title="Git without leaving the terminal."
+      title="Git in the same window."
       lede={
         <>
           <Kbd>cmd+g</Kbd> opens purr’s own git view in a tab of its own, for

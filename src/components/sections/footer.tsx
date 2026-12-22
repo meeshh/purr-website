@@ -78,9 +78,6 @@ export function Footer() {
           <Ext href="https://github.com/jesseduffield/lazygit">lazygit</Ext> and{' '}
           <Ext href="https://github.com/herdrdev/herdr">herdr</Ext>.
         </p>
-        <p className="mt-6 font-mono text-xs text-overlay1">
-          Made with 🐾 by {AUTHOR}
-        </p>
       </Container>
     </footer>
   );

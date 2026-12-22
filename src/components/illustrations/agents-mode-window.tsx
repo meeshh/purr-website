@@ -29,7 +29,7 @@ const SESSIONS: {
 /** Agent mode drawn in code, with demo data that isn't the real screenshot's. */
 export function AgentModeWindow() {
   return (
-    <Window label="purr in agent mode: three workspaces, four sessions, and Claude Code asking to run cargo test">
+    <Window label="purr in agent mode: three workspaces, four sessions and a hidden shell, and Claude Code asking to run cargo test">
       <div className="grid gap-2 md:grid-cols-[17.5rem_1fr]" aria-hidden="true">
         <div className="grid gap-2">
           <Pane title="[1] Workspaces" className="min-h-40">
@@ -61,6 +61,10 @@ export function AgentModeWindow() {
                 <StateWord state={s.state} age={s.age} unseen={s.unseen} />
               </div>
             ))}
+            <div className="flex justify-between gap-2 text-overlay0">
+              <span>api:3 fish</span>
+              <span>hidden</span>
+            </div>
           </Pane>
         </div>
         <Pane active className="hidden min-h-80 md:block">

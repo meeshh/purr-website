@@ -28,7 +28,7 @@ export function GetStarted({ release }: { release: Release }) {
       id="get-started"
       index={6}
       label="get started"
-      title="Try it in a minute."
+      title="Install it."
       lede={
         <>
           One command installs purr.app and the{' '}
